@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bola Seluncur</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
+</head>
+
+<body>
+    <div id="ui">
+        <div id="menu" class="overlay">
+            <!-- Desert Background Elements -->
+            <div class="desert-bg">
+                <div class="sun"></div>
+                <div class="pyramid pyramid-left"></div>
+                <div class="pyramid pyramid-right"></div>
+                <div class="sand-dune sand-dune-back"></div>
+                <div class="sand-dune sand-dune-front"></div>
+            </div>
+
+            <!-- City Background Elements -->
+            <div class="city-menu-bg hidden"></div>
+
+            <!-- Content Wrapper -->
+            <div class="menu-content">
+                <div class="menu-header">
+                    <div class="ball-badge" aria-hidden="true"></div>
+                    <p class="eyebrow">Bola Seluncur</p>
+                    <h1><span>BOLA</span> SELUNCUR </h1>
+                    <p class="tagline">Lewati rintangan, kumpulkan koin, dan capai garis finish di lapangan bola.</p>
+                </div>
+
+                <!-- Main Menu Screen -->
+                <div id="mainMenuScreen" class="menu-screen">
+                    <div class="vertical-menu">
+                        <button id="playMenuBtn" class="main-btn">MAIN</button>
+                        <button id="optionsMenuBtn" class="main-btn secondary">PENGATURAN</button>
+                        <button id="shopMenuBtn" class="main-btn shop">TOKO</button>
+                    </div>
+                </div>
+
+                <!-- Game Settings Menu Screen -->
+                <div id="gameMenuScreen" class="menu-screen hidden">
+                    <div class="menu-grid">
+                        <div class="menu-card controls-card">
+                            <h2>Pengaturan Game</h2>
+                            <div class="field-row">
+                                <label for="mapSelect">Peta</label>
+                                <select id="mapSelect">
+                                    <option value="stadium">Stadion Sepak Bola</option>
+                                    <option value="city">Jalanan Kota</option>
+                                </select>
+                            </div>
+                            <div class="field-row">
+                                <label for="levelSelect">Level</label>
+                                <select id="levelSelect">
+                                    <option value="1">Level 1 - Mudah</option>
+                                    <option value="2" selected>Level 2 - Normal</option>
+                                    <option value="3">Level 3 - Susah</option>
+                                    <option value="4">Level 4 - Jago</option>
+                                    <option value="5">Level 5 - ProPlayer</option>
+                                </select>
+                            </div>
+                            <div id="levelDesc" class="level-desc">Level 2: Tantangan seimbang. Kecepatan standar.</div>
+                        </div>
+
+                        <div class="menu-card guide-card">
+                            <h2>Tutorial</h2>
+                            <ul>
+                                <li>ArrowLeft / ArrowRight atau A / D untuk pindah jalur.</li>
+                                <li>ArrowUp, W, atau Space untuk melompat.</li>
+                                <li>ArrowDown atau S untuk turun cepat saat sedang melompat.</li>
+                                <li>🛡️ Bar Biru: Shield Aktif (Kebal dari rintangan).</li>
+                                <li>⚡ Bar Kuning: Speed x2 (Kecepatan ganda, poin lebih cepat naik).</li>
+                                <li>Di HP: tap bagian atas untuk lompat, bawah kiri/kanan untuk pindah jalur.</li>
+                            </ul>
+                        </div>
+
+                        <div class="menu-card rules-card">
+                            <h2>Rules</h2>
+                            <ul>
+                                <li>Hindari cone, barrier, dan spike. Tabrakan membuat game over.</li>
+                                <li>Untuk papan gantung merah-putih, tetap di tanah. Melompat saat melewatinya membuat game over.</li>
+                                <li>Kumpulkan koin untuk membeli skin bola di shop.</li>
+                                <li>Power-up shield melindungi dari satu tabrakan.</li>
+                                <li>Power-up 2X score menggandakan skor sementara.</li>
+                                <li>Score 7000 membuka garis finish dan menyelesaikan permainan.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="row action-row">
+                        <button id="startBtn" class="main-btn">Mulai</button>
+                        <button id="backToMainFromGameBtn" class="main-btn shop">Kembali</button>
+                    </div>
+                </div>
+
+                <!-- Options Screen -->
+                <div id="optionsMenuScreen" class="menu-screen hidden">
+                    <div class="menu-card option-card" style="margin: 0 auto; width: min(450px, 92vw); padding: 24px;">
+                        <h2>Pengaturan Musik</h2>
+                        <div class="field-row">
+                            <label for="soundtrackSelect">Soundtrack</label>
+                            <select id="soundtrackSelect">
+                                <option value="track1">Track 1 - Retro Bounce</option>
+                                <option value="track2">Track 2 - Techno Runner</option>
+                                <option value="track3">Track 3 - Chill Surf</option>
+                                <option value="juicy_luicy">Juicy Luicy - Tak Di Tanganku</option>
+                                <option value="arash_buana">Arash Buana - Stars</option>
+                                <option value="fnaf_06" selected>FNAF - A Slice and A Scoop</option>
+                                <option value="none">Matikan Musik (Mute)</option>
+                            </select>
+                        </div>
+                        <div class="field-row" style="margin-top: 15px;">
+                            <label for="volumeSlider">Volume: <span id="volumeVal">30%</span></label>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="30" style="width: 100%; height: 10px; cursor: pointer; accent-color: #ffd842;">
+                        </div>
+                    </div>
+
+                    <div class="row action-row" style="margin-top: 24px;">
+                        <button id="backToMainFromOptionsBtn" class="main-btn secondary">Kembali</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hud" class="overlay top-left hidden">
+            <div id="score">Skor: 0</div>
+            <div id="highscore">Skor Tertinggi: 0</div>
+            <div id="speedLevel">Kelajuan: 1.0x</div>
+            <div id="coinCount">🪙: 0 🪙</div>
+            <button id="exitGameBtn" style="background: #e74c3c; padding: 6px 10px; font-size: 11px; font-weight: bold; margin-top: 4px;">Keluar</button>
+        </div>
+
+        <div id="powerups" class="overlay top-right hidden"></div>
+
+        <!-- Power Bars (bottom-left) -->
+        <div id="powerBars" class="overlay bottom-left hidden">
+            <div id="shieldBar" class="power-bar hidden">
+                <div class="power-left">
+                    <div class="power-icon shield-icon"></div>
+                </div>
+                <div class="power-segments" data-segments="8"></div>
+            </div>
+            <div id="speedBar" class="power-bar hidden">
+                <div class="power-left">
+                    <div class="power-icon speed-icon"></div>
+                </div>
+                <div class="power-segments" data-segments="8"></div>
+            </div>
+        </div>
+
+        <!-- <div id="tutorial" class="overlay center hidden">
+            <div id="tutorialText">Tekan ArrowRight atau D untuk pindah ke jalur kanan. ArrowUp, W, atau Space untuk melompat.</div>
+            <button id="skipTutorial">Lewati</button>
+        </div> -->
+
+        <!-- Skin Shop Modal/Panel -->
+        <div id="shopPanel" class="overlay center hidden">
+            <h2 style="margin-bottom: 10px; text-shadow: 0 0 10px #e67e22;">TOKO</h2>
+            <div style="font-size: 16px; font-weight: bold; color: #ffd700; margin-bottom: 12px;">
+                Koin Anda: <span id="shopCoinCount">0</span> 🪙
+            </div>
+            
+            <!-- Ball Preview Container -->
+            <div id="shopPreviewContainer" style="width: 100%; height: 120px; margin-bottom: 10px; background: rgba(0,0,0,0.4); border-radius: 10px; border: 3px solid #ffd357; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; box-shadow: inset 0 0 10px rgba(0,0,0,0.8);">
+                <canvas id="shopPreviewCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                <div id="shopPreviewLabel" style="position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 14px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 8px #ffd357; letter-spacing: 1px;">Classic White</div>
+            </div>
+
+            <div id="skinList" class="skin-container">
+                <!-- Skins will be rendered dynamically here -->
+            </div>
+            <div class="row" style="margin-top: 15px;">
+                <button id="closeShopBtn" style="background: #7f8c8d; font-weight: bold;">Kembali</button>
+            </div>
+        </div>
+
+        <div id="gameover" class="overlay center hidden">
+            <h2 id="gameoverTitle">Permainan Selesai</h2>
+            <div id="finalScore" style="margin-bottom: 12px;">Skor: 0</div>
+            <div class="row">
+                <button id="restartBtn">Mulai Ulang</button>
+                <button id="menuBtn" style="background: #7f8c8d; font-weight: bold;">Menu Utama</button>
+            </div>
+        </div>
+
+        <!-- Exit Game Confirmation Modal -->
+        <div id="exitConfirmModal" class="overlay center hidden">
+            <h2 style="margin-bottom: 12px; color: #ffd357; text-shadow: 0 2px 4px rgba(0,0,0,0.6);">Yakin ingin keluar?</h2>
+            <p style="margin-bottom: 20px; font-weight: 800; font-size: 15px; color: #fff; line-height: 1.4;">
+                Permainan Anda saat ini akan dihentikan dan skor tidak akan disimpan.
+            </p>
+            <div class="row" style="display: flex; gap: 14px; justify-content: center;">
+                <button id="exitConfirmYesBtn" style="background: #e74c3c; font-weight: bold; min-width: 100px;">Ya, Keluar</button>
+                <button id="exitConfirmNoBtn" style="background: #7f8c8d; font-weight: bold; min-width: 100px;">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script>
+        // Configure custom SFX assets (placed before loading game.js)
+        window.SFX_ASSETS = {
+            coin: 'coin-effect.mp3',
+            shield: 'coin-effect.mp3',
+            shieldBreak: 'coin-effect.mp3',
+            gameOver: 'game-over.mp3',
+            victory: 'victory.mp3'
+        };
+    </script>
+    <script src="game.js?v=2"></script>
+</body>
+
+</html>
